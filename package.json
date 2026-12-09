@@ -1,12 +1,12 @@
 {
   "name": "dokan-hisab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dokan Hisab",
   "main": "main.js",
   "author": "Fixit",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --x64 --publish never"
+    "dist": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^31.0.0",
@@ -16,7 +16,15 @@
     "appId": "com.fixit.dokanhisab",
     "productName": "DokanHisab",
     "files": ["main.js", "offline.html", "package.json"],
-    "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "icon.ico" },
-    "portable": { "artifactName": "DokanHisab.exe" }
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.ico" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dokan Hisab",
+      "runAfterFinish": true,
+      "artifactName": "DokanHisab-Setup.exe"
+    }
   }
 }
